@@ -1,5 +1,9 @@
 RewriteEngine On
 
+# Redirect explicit homepage filenames without redirecting directory-index requests.
+RewriteCond %{THE_REQUEST} \s/+index\.html(?:[?\s]) [NC]
+RewriteRule ^index\.html$ / [R=301,L]
+
 # Permanently redirect legacy query-string article URLs.
 RewriteCond %{THE_REQUEST} \s/+blog/post\.html\?slug=([^&\s]+) [NC]
 RewriteRule ^blog/post\.html$ /blog/%1/? [R=301,L,NE,QSD]

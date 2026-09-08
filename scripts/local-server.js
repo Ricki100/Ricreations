@@ -5,6 +5,11 @@ const app = express();
 const root = path.resolve(__dirname, '..');
 const port = Number(process.env.PORT) || 4173;
 
+app.get('/index.html', (request, response) => {
+  const query = request.originalUrl.indexOf('?');
+  response.redirect(301, '/' + (query === -1 ? '' : request.originalUrl.slice(query)));
+});
+
 app.use(express.static(root, { extensions: ['html'] }));
 
 app.get('/blog/:slug/', (request, response) => {
